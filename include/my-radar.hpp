@@ -24,6 +24,7 @@ typedef struct plane_s {
     float end_y;
     float speed;
     float delay;
+    bool is_destroy;
 } plane_t;
 
 typedef struct parsing_s {

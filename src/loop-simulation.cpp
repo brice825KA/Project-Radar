@@ -1,6 +1,23 @@
 #include "../include/my-radar.hpp"
 
 
+void Radar_Simulation(parsing_s) {
+	while (!WindowShouldClose()) {
+		BeginDrawing();
+		EndDrawing();
+	}
+}
+
+bool confirm_Start_simulation(void) {
+	Vector2 position = GetMousePosition();
+    if (IsKeyPressed(KEY_S))
+        return true;
+    else if (IsKeyPressed(KEY_N))
+        return false;
+    return false;
+}
+
+
 void Drawplane(vector<plane_t> planer, Texture2D planeTexture) {
 	float targetsize = 40.0f;
 	float scale = targetsize / planeTexture.width;
@@ -8,9 +25,6 @@ void Drawplane(vector<plane_t> planer, Texture2D planeTexture) {
 		DrawTextureEx(planeTexture, (Vector2) { i.start_x, i.start_y }, 0.0f, scale, WHITE);
 	}
 }
-
-
-
 
 void SetupTower(vector<tower_t> tower, Texture2D towerTexture) {
     float targetsize = 40.0f;
@@ -59,7 +73,10 @@ void DrawMenu(parsing_t parse, Texture2D towerTexture, Texture2D background, Tex
                 ClearBackground(BLACK);
                 DrawTexturePro(background, src, dest, {0.0f, 0.0f}, 0.0f, RAYWHITE);
                 SetupTower(parse.tour, towerTexture);
-                Drawplane(parse.planer, planeTexture);
+				if (confirm_Start_simulation() == true) {
+					EndDrawing();
+					SetWindowTitle("My Radar - Simulation");
+				}
                 EndDrawing();
             }
             BeginDrawing();

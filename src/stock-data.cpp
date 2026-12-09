@@ -9,6 +9,7 @@ plane_t split_line_for_plane(char *line) {
     p.end_y = atof(sent[4]);
     p.speed = atof(sent[5]);
     p.delay = atof(sent[6]);
+    p.is_destroy = false;
     delete sent;
     re p;
 }
