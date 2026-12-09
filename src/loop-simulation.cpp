@@ -1,6 +1,17 @@
 #include "../include/my-radar.hpp"
 
 
+void Drawplane(vector<plane_t> planer, Texture2D planeTexture) {
+	float targetsize = 40.0f;
+	float scale = targetsize / planeTexture.width;
+	for (const auto& i : planer) {
+		DrawTextureEx(planeTexture, (Vector2) { i.start_x, i.start_y }, 0.0f, scale, WHITE);
+	}
+}
+
+
+
+
 void SetupTower(vector<tower_t> tower, Texture2D towerTexture) {
     float targetsize = 40.0f;
     float scale = targetsize / towerTexture.width;
@@ -13,7 +24,7 @@ void SetupTower(vector<tower_t> tower, Texture2D towerTexture) {
     }
 }
 
-void DrawMenu(parsing_t parse, Texture2D towerTexture, Texture2D background) {
+void DrawMenu(parsing_t parse, Texture2D towerTexture, Texture2D background, Texture2D planeTexture) {
     // Drawing Rectabgle Menu
     int currentwitdh = GetScreenWidth();
     int currentheight = GetScreenHeight();
@@ -41,14 +52,14 @@ void DrawMenu(parsing_t parse, Texture2D towerTexture, Texture2D background) {
             EndDrawing();
             Rectangle src = {0.0f, 0.0f, (float)background.width, (float)background.height};
             while(!WindowShouldClose()) {
-                if (IsKeyPressed(KEY_Q)) {
+                if (IsKeyPressed(KEY_Q))
                     break;
-                }
                 Rectangle dest = {0.0f, 0.0f, (float)GetScreenWidth(), (float)GetScreenHeight()};
                 BeginDrawing();
                 ClearBackground(BLACK);
                 DrawTexturePro(background, src, dest, {0.0f, 0.0f}, 0.0f, RAYWHITE);
                 SetupTower(parse.tour, towerTexture);
+                Drawplane(parse.planer, planeTexture);
                 EndDrawing();
             }
             BeginDrawing();
@@ -63,6 +74,7 @@ void DrawMenu(parsing_t parse, Texture2D towerTexture, Texture2D background) {
         if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
             EndDrawing();
             UnloadTexture(towerTexture);
+			UnloadTexture(planeTexture);
             UnloadTexture(background);
             CloseWindow();
             exit(0);
@@ -78,13 +90,15 @@ void loop_simulation(parsing_t parse) {
     SetTargetFPS(FPS);
     Texture2D towerTexture = LoadTexture("src/assets/tour.png");
     Texture2D background = LoadTexture("src/assets/map.png");
+    Texture2D planeTexture = LoadTexture("src/assets/plane.png");
     while (!WindowShouldClose()) {
         BeginDrawing();
         ClearBackground(BLACK);
-        DrawMenu(parse, towerTexture, background);
+        DrawMenu(parse, towerTexture, background, planeTexture);
         EndDrawing();
   }
   UnloadTexture(towerTexture);
   UnloadTexture(background);
+  UnloadTexture(planeTexture);
   CloseWindow();
 }
