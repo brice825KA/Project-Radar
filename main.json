@@ -1,4 +1,5 @@
 {
   "main": "main.cpp",
-  "file del": "*.cpp"
+  "file del": "*.cpp",
+  "file conserve": []
 }
